@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday, Tatiana!</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: linear-gradient(
+        135deg,
+        #89CFF0,
+        #40E0D0,
+        #B2F5EA
+    );
+
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite;
+
+    font-family: Georgia, serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    overflow-x: hidden;
+
+    color: #31566B;
+    padding: 20px;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+
+    padding: 35px 25px;
+
+    background: rgba(255,255,255,0.88);
+
+    border-radius: 25px;
+
+    box-shadow: 0 10px 40px rgba(20,100,120,0.18);
+
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 36px;
+    color: #168AAD;
+}
+
+.subtitle {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.cake {
+    font-size: 90px;
+    margin: 20px;
+
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+button {
+    background: #20B2AA;
+
+    color: white;
+    border: none;
+
+    padding: 14px 25px;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    margin: 10px;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #168AAD;
+    transform: scale(1.05);
+}
+
+#letter {
+    display: none;
+
+    margin-top: 25px;
+    padding: 22px;
+
+    background: #E6FFFC;
+
+    border-radius: 15px;
+
+    line-height: 1.8;
+    white-space: pre-line;
+
+    animation: fade 1s;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.floating {
+    position: fixed;
+    top: -30px;
+
+    animation: fall linear forwards;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    margin-top: 25px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="birthdayMusic" preload="auto">
+    <source src="birthday_song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div style="font-size:35px;">
+        🎀 ✨ 🎈
+    </div>
+
+    <h1>Happy Birthday, Tatiana! 💗</h1>
+
+    <p class="subtitle">
+        Today is all about celebrating YOU.
+    </p>
+
+    <div class="cake">🎂</div>
+
+    <h2>Make a wish! 🌟</h2>
+
+    <p>
+        A little surprise has been prepared
+        especially for you.
+    </p>
+
+    <button onclick="openSurprise()">
+        Open Your Surprise 🎁
+    </button>
+
+    <div id="letter">
+
+        <h2>💌 A Little Letter For You</h2>
+
+        <div id="message"></div>
+
+        <br>
+
+        <strong>With love,</strong>
+        <br>
+        No.1 stalker
+
+    </div>
+
+    <footer>
+        Made with 💗 and a little bit of Python.
+    </footer>
+
+</div>
+
+<script>
+
+const birthdayMessage = "\nHappy Birthday! \ud83d\udc97\n\nAhem ahem... to the most beautiful, amazing and wonderful person Tatiana! \ud83c\udf89\nI hope your special day is filled with\nhappiness, laughter and beautiful memories.\n\nMay you achieve everything you've been\nworking towards, and may this new chapter\nbring you countless wonderful moments.\n\nNever stop being the amazing person you are.\n\nEnjoy your special day! \ud83c\udf82\u2728\n";
+
+let surpriseOpened = false;
+
+function openSurprise() {
+
+    if (surpriseOpened) return;
+
+    surpriseOpened = true;
+
+    document.getElementById("letter").style.display = "block";
+
+    document.getElementById("message").innerText =
+        birthdayMessage;
+
+    // START BACKGROUND MUSIC
+
+    const music = document.getElementById("birthdayMusic");
+
+    music.volume = 0.5;
+
+    music.play().catch(error => {
+        console.log("Music playback was blocked:", error);
+    });
+
+    // CONFETTI ANIMATION
+
+    confetti();
+
+    document.querySelector("button").innerText =
+        "Surprise Opened! 💗";
+
+}
+
+function confetti() {
+
+    const emojis = [
+        "💗", "✨", "🎉", "🎀", "⭐",
+        "🌸", "💙", "🩵"
+    ];
+
+    for (let i = 0; i < 65; i++) {
+
+        const item = document.createElement("div");
+
+        item.className = "floating";
+
+        item.innerText =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        item.style.left = Math.random() * 100 + "vw";
+
+        item.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        item.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 7500);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
